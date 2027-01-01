@@ -1,6 +1,6 @@
 # IA-RSE
 
-**L'IA est un outil formidable. À nous de décider ce qu'on en fait.** Elle peut aider à mieux travailler et à progresser. Elle peut aussi fermer la porte aux débutants et peser sur la planète. IA-RSE propose d'en décider ensemble, au travail.
+**L'IA est un outil formidable. Ses risques sont réels. Écrivons les règles ensemble.** Bien utilisée, elle aide à mieux travailler et à progresser. Mal maîtrisée, elle peut fermer la porte aux débutants, faire perdre des savoir-faire et peser sur la planète. IA-RSE propose d'en décider ensemble, au travail.
 
 Au centre, une charte de dix règles courtes sur le métier, la décision et l'écologie. Autour, des outils pour l'adapter, un atelier pour la discuter et des ressources pour comprendre.
 

@@ -44,9 +44,9 @@ COPIE = '<script>document.querySelectorAll("[data-copie]").forEach(b=>b.onclick=
 # --- Accueil : l'outil, ce qu'il bouscule, une histoire, une vision, puis la charte qui y répond
 SOUCI = {"Apprendre le métier": "Y aura-t-il une place pour les débutants ?", "Décider ensemble": "Qui décide, et qui répond des erreurs ?", "Limiter l'empreinte": "Est-ce que cela vaut l'énergie dépensée ?", "Tenir la charte": "Et dans un an ?"}
 sommaire = "".join(f'<div><p class="souci">{SOUCI[s]}</p><h3>{s}</h3><ol start="{[r["n"] for r in REGLES if r["sujet"] == s][0]}">' + "".join(f'<li><a href="/charte/#{r["id"]}">{r["titre"]}</a></li>' for r in REGLES if r["sujet"] == s) + "</ol></div>" for s in SUJETS)
-page("/", "IA-RSE : décider ensemble ce qu'on fait de l'IA au travail", "L'IA aide à mieux travailler, mais elle bouscule l'emploi des jeunes, les compétences et l'écologie. Une charte ouverte de dix règles pour décider ensemble.", f"""
-<div class="w hero"><h1>L'IA est un outil formidable. À nous de décider ce qu'on en fait.</h1>
-<p>Elle peut nous aider à mieux travailler et à progresser. Elle peut aussi fermer la porte aux débutants et peser sur la planète. IA-RSE propose une charte ouverte pour en décider ensemble, au travail.</p>
+page("/", "IA-RSE : écrire ensemble les règles de l'IA au travail", "Un outil formidable, des risques réels pour l'emploi des jeunes, les compétences et l'écologie. Une charte ouverte de dix règles pour décider ensemble.", f"""
+<div class="w hero"><h1><span>L'IA est un outil formidable.</span> <span>Ses risques sont réels.</span> <span>Écrivons les règles ensemble.</span></h1>
+<p>Bien utilisée, elle aide à mieux travailler et à progresser. Mal maîtrisée, elle peut fermer la porte aux débutants, faire perdre des savoir-faire et peser sur la planète. IA-RSE propose une charte ouverte pour en décider ensemble, au travail.</p>
 <p class="actions"><a class="btn" href="/charte/">Lire la charte</a> <a class="btn clair" href="#rejoindre">Rejoindre le groupe</a></p></div>
 <section class="fond" id="pourquoi"><div class="w"><h2>Les jeunes voient déjà les deux côtés</h2><p class="texte">Ils utilisent presque tous l'IA. Ils en attendent beaucoup, et elle les inquiète.</p>
 <div class="faces"><div><h3>Ce qu'ils en attendent</h3><p><b>62 %</b> pensent qu'elle leur fera gagner du temps</p><p><b>51 %</b> pensent qu'elle améliorera la qualité de leur travail</p></div>
