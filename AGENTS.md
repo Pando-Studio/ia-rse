@@ -1,5 +1,6 @@
 # Consignes pour les agents de code
 
+- Suis [LANGAGE.md](LANGAGE.md) : un fait, ce qu'il veut dire, un geste possible. Logique RSE, jamais business.
 - Écris en français simple : phrases courtes, pas de tiret long, pas de jargon.
 - N'invente ni source, ni chiffre, ni relecteur. Un fait non vérifié porte « à vérifier ».
 - Ne passe jamais une règle de « proposition » à « relue » : seul un humain le fait.

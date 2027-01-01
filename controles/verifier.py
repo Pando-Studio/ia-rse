@@ -37,4 +37,7 @@ for f in R.rglob("*"):
     if f.suffix == ".md":
         for l in re.findall(r"\]\(([^)#]+)", t):
             if not re.match(r"https?:|mailto:|(\.\./)+issues", l) and not (f.parent / l).exists(): err.append(f"{rel} : lien cassé {l}")
+EVITER = r"\b(formidable|révolution\w*|incontournable|booster|juniors?|talents?|rentab\w+|performance|IA verte|certifiée?|gain de productivité)\b"  # voir LANGAGE.md
+for f in [R / "site/build.py", R / "README.md", *(R / "regles").glob("*.md"), *(R / "outils").glob("*.md")]:
+    for m in re.findall(EVITER, f.read_text(), re.I): err.append(f"{f.relative_to(R)} : mot à éviter « {m} »")
 print("\n".join(err) or f"Tout est bon : {len(ids)} règles, {len(urls)} ressources."); sys.exit(bool(err))

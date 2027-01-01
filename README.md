@@ -1,6 +1,8 @@
 # IA-RSE
 
-**L'IA est un outil formidable. Ses risques sont réels. Écrivons les règles ensemble.** Bien utilisée, elle aide à mieux travailler et à progresser. Mal maîtrisée, elle peut fermer la porte aux débutants, faire perdre des savoir-faire et peser sur la planète. IA-RSE propose d'en décider ensemble, au travail.
+**Bien maîtrisée, l'IA nous fait progresser. Mal maîtrisée, elle peut être nocive. Écrivons les règles ensemble.**
+
+Pour l'emploi des jeunes, les savoir-faire et l'environnement, beaucoup dépend de nos choix. IA-RSE aide les équipes à décider ce qu'elles confient à l'IA, et ce qu'elles gardent.
 
 Au centre, une charte de dix règles courtes sur le métier, la décision et l'écologie. Autour, des outils pour l'adapter, un atelier pour la discuter et des ressources pour comprendre.
 
@@ -24,7 +26,7 @@ Pas besoin de savoir coder. Trois façons simples :
 - **Proposer une ressource** ou un exemple public.
 - **Essayer un outil** et raconter ce qu'il a raté.
 
-Ouvrez un [ticket](../../issues/new/choose), ou écrivez à contact@pando-studio.com si vous n'avez pas de compte GitHub. Le détail est dans [CONTRIBUTING.md](CONTRIBUTING.md).
+Ouvrez un [ticket](../../issues/new/choose), ou écrivez à contact@pando-studio.com si vous n'avez pas de compte GitHub. Le détail est dans [CONTRIBUTING.md](CONTRIBUTING.md), et notre façon d'écrire dans [LANGAGE.md](LANGAGE.md).
 
 **Ce dépôt est public. N'y racontez pas une situation personnelle au travail et ne nommez pas votre employeur.**
 
