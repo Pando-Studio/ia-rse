@@ -1,8 +1,12 @@
-# IA-RSE
+# Initiative IA et RSE
+
+Une démarche collective et ouverte pour décider ensemble de l'IA au travail.
+
+> Projet en cours de création, brouillon. Les textes vont encore changer.
 
 **Bien maîtrisée, l'IA nous fait progresser. Mal maîtrisée, elle peut nuire. Écrivons les règles ensemble.**
 
-Pour l'emploi des jeunes, les savoir-faire et l'environnement, beaucoup dépend de nos choix. IA-RSE aide les équipes à décider ce qu'elles confient à l'IA, et ce qu'elles gardent.
+Pour l'emploi des jeunes, les savoir-faire et l'environnement, beaucoup dépend de nos choix. L'Initiative IA et RSE aide les équipes à décider ce qu'elles confient à l'IA, et ce qu'elles gardent.
 
 Au centre, une charte de dix règles courtes sur le métier, la décision et l'écologie. Autour, des outils pour l'adapter, un atelier pour la discuter et des ressources pour comprendre.
 
@@ -36,4 +40,4 @@ Pando Studio lance la démarche. C'est une société de conseil et de formation 
 
 ## Licences
 
-Règles en CC0 (copiez sans citer), textes en CC BY 4.0 (citez IA-RSE), code en MIT. Voir [LICENCES.md](LICENCES.md).
+Règles en CC0 (copiez sans citer), textes en CC BY 4.0 (citez « Initiative IA et RSE »), code en MIT. Voir [LICENCES.md](LICENCES.md).

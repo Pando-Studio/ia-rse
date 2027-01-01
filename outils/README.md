@@ -2,7 +2,7 @@
 
 **Sans IA :** [préparer une première version](https://ia-rse.fr/outils/#composer) sur le site. On coche ses règles, on remplit les blancs, on copie ou on imprime. Rien n'est envoyé ni enregistré. Code : [`site/composer.js`](../site/composer.js). Puis [le déroulé de la réunion](../ateliers/ecrire-sa-charte.md).
 
-**Avec une IA :** des textes à coller dans l'assistant IA que vous utilisez déjà. Rien à installer, et rien n'est envoyé à IA-RSE.
+**Avec une IA :** des textes à coller dans l'assistant IA que vous utilisez déjà. Rien à installer, et rien ne nous est envoyé.
 
 | Outil | Pour quoi faire | État |
 |---|---|---|

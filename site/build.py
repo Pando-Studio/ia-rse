@@ -2,6 +2,7 @@
 `python3 site/build.py` pour l'aperçu (non indexé), `--prod` pour la mise en ligne."""
 import html, json, pathlib, re, shutil, sys
 ICI = pathlib.Path(__file__).resolve().parent; RACINE = ICI.parent; DEPOT = "https://github.com/Pando-Studio/ia-rse"; DIST = ICI / "dist"; PROD = "--prod" in sys.argv; URL = "https://ia-rse.fr"; MAIL = "contact@pando-studio.com"
+NOM = "Initiative IA et RSE"; SIGNATURE = "Une démarche collective et ouverte pour décider ensemble de l'IA au travail"
 def page(chemin, titre, desc, corps, indexer=True):
     robots = "" if PROD and indexer else '<meta name="robots" content="noindex">\n'
     h = f'''<!doctype html>
@@ -12,9 +13,10 @@ def page(chemin, titre, desc, corps, indexer=True):
 <meta property="og:title" content="{titre}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{URL}{chemin}"><meta property="og:locale" content="fr_FR">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"></head><body>
 <a class="saut" href="#contenu">Aller au contenu</a>
-<header><div class="w"><a class="nom" href="/">IA-RSE</a><nav aria-label="Navigation"><a href="/charte/">La charte</a><a href="/outils/">Outils</a><a href="/ressources/">Comprendre</a><a href="/#rejoindre">Rejoindre</a></nav></div></header>
+<p class="bandeau"><b>Projet en cours de création, brouillon.</b> Les textes vont encore changer. <a href="mailto:{MAIL}?subject=Avis%20sur%20ia-rse.fr">Donner un avis</a></p>
+<header><div class="w"><a class="nom" href="/">{NOM}</a><nav aria-label="Navigation"><a href="/charte/">La charte</a><a href="/outils/">Outils</a><a href="/ressources/">Comprendre</a><a href="/#rejoindre">Rejoindre</a></nav></div></header>
 <main id="contenu">{corps}</main>
-<footer><div class="w"><p>IA-RSE est une démarche ouverte, lancée par <a href="https://pando-studio.com/">Pando Studio</a>.</p><p><a href="{DEPOT}">Textes et code publics</a> · <a href="/mentions-legales/">Mentions légales</a></p></div></footer>
+<footer><div class="w"><p><b>{NOM}.</b> {SIGNATURE}, lancée par <a href="https://pando-studio.com/">Pando Studio</a>.</p><p><a href="{DEPOT}">Textes et code publics</a> · <a href="/mentions-legales/">Mentions légales</a></p></div></footer>
 </body></html>
 '''
     p = DIST / chemin.strip("/") / "index.html"; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(h)
@@ -22,7 +24,7 @@ if DIST.exists(): shutil.rmtree(DIST)
 DIST.mkdir(); shutil.copy(ICI / "style.css", DIST); shutil.copy(ICI / "composer.js", DIST)
 (DIST / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#123c2e"/><path d="M9 9v14M14 23l4.500-14L23 23M15.700 18.500h5.600" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n" if PROD else "User-agent: *\nDisallow: /\n")
-if PROD: (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{URL}/</loc></url><url><loc>{URL}/charte/</loc></url><url><loc>{URL}/outils/</loc></url><url><loc>{URL}/atelier/</loc></url><url><loc>{URL}/ressources/</loc></url></urlset>\n')
+if PROD: (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{URL}/</loc></url><url><loc>{URL}/charte/</loc></url><url><loc>{URL}/outils/</loc></url><url><loc>{URL}/atelier/</loc></url><url><loc>{URL}/ressources/</loc></url><url><loc>{URL}/ressources/ia-et-emploi/</loc></url></urlset>\n')
 # --- Lecture des textes du dépôt
 def ligne(t):  # gras et liens, rien de plus
     t = html.escape(t, False)
@@ -44,9 +46,9 @@ COPIE = '<script>document.querySelectorAll("[data-copie]").forEach(b=>b.onclick=
 # --- Accueil : reconnaître, expliquer, montrer le choix, dire la vision, répondre, rassurer (voir LANGAGE.md)
 SOUCI = {"Apprendre le métier": "Y aura-t-il une place pour les débutants ?", "Décider ensemble": "Qui décide, et qui vérifie ?", "Limiter l'empreinte": "Est-ce que cela vaut l'énergie dépensée ?", "Tenir la charte": "Et dans un an ?"}
 sommaire = "".join(f'<div><p class="souci">{SOUCI[s]}</p><h3>{s}</h3><ol start="{[r["n"] for r in REGLES if r["sujet"] == s][0]}">' + "".join(f'<li><a href="/charte/#{r["id"]}">{r["titre"]}</a></li>' for r in REGLES if r["sujet"] == s) + "</ol></div>" for s in SUJETS)
-page("/", "IA-RSE : écrire ensemble les règles de l'IA au travail", "Bien maîtrisée, l'IA nous fait progresser. Mal maîtrisée, elle peut nuire. Une charte libre pour en décider ensemble, au travail.", f"""
-<div class="w hero"><h1><span>Bien maîtrisée, l'IA nous fait progresser.</span> <span>Mal maîtrisée, elle peut nuire.</span> <span>Écrivons les règles ensemble.</span></h1>
-<p>Pour l'emploi des jeunes, les savoir-faire et l'environnement, beaucoup dépend de nos choix. IA-RSE aide les équipes à décider ce qu'elles confient à l'IA, et ce qu'elles gardent.</p>
+page("/", f"{NOM} : décider ensemble de l'IA au travail", "Bien maîtrisée, l'IA nous fait progresser. Mal maîtrisée, elle peut nuire. Une charte libre pour en décider ensemble, au travail.", f"""
+<div class="w hero"><p class="signature">{SIGNATURE}.</p><h1><span>Bien maîtrisée, l'IA nous fait progresser.</span> <span>Mal maîtrisée, elle peut nuire.</span> <span>Écrivons les règles ensemble.</span></h1>
+<p>Pour l'emploi des jeunes, les savoir-faire et l'environnement, beaucoup dépend de nos choix. L'Initiative IA et RSE aide les équipes à décider ce qu'elles confient à l'IA, et ce qu'elles gardent.</p>
 <p class="actions"><a class="btn" href="/charte/">Lire la charte</a> <a class="btn clair" href="/outils/#composer">Préparer la nôtre</a></p>
 <p class="garanties">Gratuit, sans compte, sans relance commerciale.</p></div>
 <section class="fond" id="pourquoi"><div class="w"><h2>Curieux et inquiet à la fois ? C'est normal.</h2><p class="texte">Au travail comme chez les jeunes, l'espoir et la crainte sont tous les deux très partagés. Ils méritent mieux qu'un débat pour ou contre.</p>
@@ -54,7 +56,7 @@ page("/", "IA-RSE : écrire ensemble les règles de l'IA au travail", "Bien maî
 <div><h3>Les jeunes de 18 à 24 ans</h3><p><b>62 %</b> pensent qu'elle leur fera gagner du temps</p><p><b>45 %</b> ont peur qu'elle remplace leur travail, actuel ou futur</p></div></div>
 <p class="note">Salariés : <a href="https://www.cegid.com/fr/wp-content/uploads/sites/7/2026/09/opinionway-cegid-enquete-juin-2026-fr.pdf">sondage OpinionWay pour Cegid</a>, 500 personnes en France, juin 2026. Jeunes : <a href="https://www.ipsos.com/sites/default/files/ct/news/documents/2026-11/ipsos-bva-fjj-macif-barometre-jeunes-entreprise-2026-rapport%20complet.pdf">enquête Ipsos bva pour la Fondation Jean-Jaurès et la Macif</a>, 1 000 personnes, octobre 2026.</p></div></section>
 <section id="enjeux"><div class="w"><h2>Trois sujets où nos choix comptent</h2><div class="trois enjeux">
-<div><h3>La place des débutants</h3><p>Les embauches de jeunes en CDI ont davantage baissé dans les métiers les plus exposés à l'IA : 28 %, contre 8 % dans les moins exposés. La part de l'IA n'est pas établie.</p><p class="geste"><b>Ce qu'une équipe peut faire :</b> prévoir comment le métier s'apprendra quand une tâche change.</p><p class="etat"><a href="https://pando-studio.com/blog/ia-emploi-jeunes-mesures-court-terme/">Lire l'article sur l'emploi des jeunes</a></p></div>
+<div><h3>La place des débutants</h3><p>Les embauches de jeunes en CDI ont davantage baissé dans les métiers les plus exposés à l'IA : 28 %, contre 8 % dans les moins exposés. La part de l'IA n'est pas établie.</p><p class="geste"><b>Ce qu'une équipe peut faire :</b> prévoir comment le métier s'apprendra quand une tâche change.</p><p class="etat"><a href="/ressources/ia-et-emploi/">Voir ce que disent les études sur l'emploi</a></p></div>
 <div><h3>Les savoir-faire</h3><p>L'IA peut aider à apprendre, ou faire à notre place. Sur 18 essais menés avec des adultes, huit montrent un gain une fois l'IA retirée, cinq une perte et cinq aucun écart net.</p><p class="geste"><b>Ce qu'une équipe peut faire :</b> choisir quand on travaille sans l'IA, et quand on s'en sert.</p><p class="etat"><a href="https://pando-studio.com/blog/ia-formation-adultes/">Lire l'article sur la formation</a></p></div>
 <div><h3>L'environnement</h3><p>Une question écrite pèse peu, c'est le volume qui compte. Les centres de données du monde, tous usages confondus, ont consommé 17 % d'électricité de plus en 2025.</p><p class="geste"><b>Ce qu'une équipe peut faire :</b> garder les usages utiles, et faire durer son matériel.</p><p class="etat"><a href="https://pando-studio.com/engagement-rse/">Voir le calcul pour une PME</a></p></div></div></div></section>
 <section class="fond" id="histoire"><div class="w"><h2>Ce que change une discussion</h2><p class="texte">Léa commence dans un cabinet comptable. L'IA saisit désormais les factures, une tâche confiée avant aux débutants.</p><div class="recits">
@@ -78,9 +80,9 @@ page("/", "IA-RSE : écrire ensemble les règles de l'IA au travail", "Bien maî
 <div><dt>Vous suivez la RSE</dt><dd>Une façon de vérifier pour chaque règle, et pas de label à afficher.</dd></div></dl></div></section>
 <section class="fond" id="rejoindre"><div class="w deux"><h2>Rejoindre le premier groupe</h2><div class="texte"><p>Nous cherchons huit à douze personnes de métiers différents. Pas besoin d'être spécialiste de l'IA, ni d'y être favorable.</p>
 <p>Une heure en ligne par mois, autour d'une règle. Chacun dit ce qui irait ou non chez lui, et le texte change. La date sera fixée avec les premiers inscrits.</p>
-<p><a class="btn" href="mailto:{MAIL}?subject=Rejoindre%20IA-RSE&body=Mon%20m%C3%A9tier%20%3A%0A%0ALa%20r%C3%A8gle%20qui%20m%27int%C3%A9resse%20%3A%0A">Écrire pour rejoindre</a></p>
+<p><a class="btn" href="mailto:{MAIL}?subject=Rejoindre%20l%27Initiative%20IA%20et%20RSE&body=Mon%20m%C3%A9tier%20%3A%0A%0ALa%20r%C3%A8gle%20qui%20m%27int%C3%A9resse%20%3A%0A">Écrire pour rejoindre</a></p>
 <p class="note">Pour protéger chacun, ne racontez pas ici une situation personnelle au travail : ce message est lu par Pando Studio. Un espace pour ces questions viendra plus tard, avec des relecteurs indépendants.</p></div></div></section>
-<section id="qui"><div class="w deux"><h2>Qui est derrière, et avec quelles garanties ?</h2><div class="texte"><p>Pando Studio lance la démarche. Cette société vit du conseil et de la formation en IA, et elle compte utiliser la charte dans ses missions. IA-RSE reste gratuit, et voici ce que nous nous engageons à respecter :</p>
+<section id="qui"><div class="w deux"><h2>Qui est derrière, et avec quelles garanties ?</h2><div class="texte"><p>Pando Studio lance la démarche. Cette société vit du conseil et de la formation en IA, et elle compte utiliser la charte dans ses missions. L'initiative reste gratuite, et voici ce que nous nous engageons à respecter :</p>
 <ul><li>Rejoindre la démarche n'entraîne aucune relance commerciale.</li><li>Les remontées des salariés ne passeront jamais par Pando Studio.</li><li>Aucun texte issu d'une mission n'est publié sans l'accord écrit de l'entreprise.</li><li>Les textes sont libres et publics, et chacun peut s'en servir sans nous.</li><li>Le nom et le site iront à une association si d'autres que nous s'engagent.</li></ul></div></div></section>""")
 
 # --- La charte
@@ -93,7 +95,7 @@ page("/charte/", "Charte IA et RSE : dix règles à adapter", "Dix règles libre
 <p class="actions"><a class="btn" href="/outils/#composer">Préparer la nôtre</a> <button class="btn clair" type="button" data-copie="charte-entiere">Copier les dix règles</button></p></div><pre id="charte-entiere" hidden>{html.escape(CHARTE)}</pre>
 {"".join(f"<h2 class='sujet'>{s}</h2>" + "".join(regle(r) for r in REGLES if r["sujet"] == s) for s in SUJETS)}
 <h2 class="sujet" id="adopter">Avant de l'adopter</h2><div class="texte suite"><p>Une charte sert à se mettre d'accord. Elle ne remplace ni la consultation du CSE, ni un accord négocié.</p><p>Selon son contenu, elle peut devoir suivre les règles du règlement intérieur, surtout si elle prévoit des sanctions. Ce texte n'est pas un conseil juridique : voyez un juriste avant de la rendre obligatoire.</p></div>
-<p class="texte suite">Une règle manque, ou ne marcherait pas chez vous ? <a href="{DEPOT}/issues/new/choose">Dites-le ici</a> ou <a href="mailto:{MAIL}?subject=R%C3%A8gle%20IA-RSE">par e-mail</a>.</p></div>
+<p class="texte suite">Une règle manque, ou ne marcherait pas chez vous ? <a href="{DEPOT}/issues/new/choose">Dites-le ici</a> ou <a href="mailto:{MAIL}?subject=Une%20r%C3%A8gle%20pour%20la%20charte">par e-mail</a>.</p></div>
 <script>function ouvrir(){{const r=document.getElementById(location.hash.slice(1));if(r&&r.matches(".regle"))r.querySelector("details").open=true}}ouvrir();addEventListener("hashchange",ouvrir)</script>{COPIE}""")
 
 # --- Les outils
@@ -121,7 +123,7 @@ page("/outils/", "Outils : préparer, discuter et relire sa charte IA", "Prépar
 <section class="outil" id="avec-une-ia"><h2>Se faire aider par une IA</h2><div class="texte"><p>Trois textes à copier dans votre assistant. Il vous posera des questions ou relira votre charte. Il peut se tromper : gardez ce qui vous sert, et décidez entre vous.</p>
 <p><b>Avant de coller un texte,</b> retirez les noms de personnes, d'entreprise et de clients. Vérifiez aussi que votre employeur permet d'utiliser cet assistant.</p></div></section>
 {outil("adapter-la-charte", "Pour commencer")}{outil("preparer-une-discussion", "Avant la réunion")}{outil("relire-ma-charte", "Si vous avez déjà une charte")}
-<p class="texte suite">Ces outils sont à l'essai. <a href="{DEPOT}/issues/new/choose">Dites-nous ce qui vous a aidé ou gêné</a>, ou <a href="mailto:{MAIL}?subject=Outil%20IA-RSE">écrivez-nous</a>, sans joindre votre charte.</p></div><script src="/composer.js"></script>{COPIE}""")
+<p class="texte suite">Ces outils sont à l'essai. <a href="{DEPOT}/issues/new/choose">Dites-nous ce qui vous a aidé ou gêné</a>, ou <a href="mailto:{MAIL}?subject=Avis%20sur%20un%20outil">écrivez-nous</a>, sans joindre votre charte.</p></div><script src="/composer.js"></script>{COPIE}""")
 
 # --- La réunion
 def document(t):  # titres, listes, paragraphes et tableaux ; les liens vers une règle mènent à la charte
@@ -139,10 +141,14 @@ page("/atelier/", "Écrire sa charte IA à plusieurs : déroulé de la réunion"
 # --- Comprendre
 R = json.loads((RACINE / "ressources/ressources.json").read_text())
 liens = lambda l: "<ul class=liens>" + "".join(f'<li><a href="{x["url"]}">{x["nom"]}</a><span>{x["apport"]}</span></li>' for x in l) + "</ul>"
-page("/ressources/", "Comprendre l'IA et la RSE : articles et ressources", "Articles et ressources choisis sur l'IA et la RSE : emploi des jeunes, formation, modèles de charte, dialogue social, droit et empreinte écologique.", f"""<div class="w page"><h1>Comprendre</h1><p class="texte">De quoi se faire un avis avant d'écrire une règle. Liens relus le 1er janvier 2027. Il en manque un ? <a href="mailto:{MAIL}?subject=Ressource%20IA-RSE">Proposez-le</a>.</p>
+page("/ressources/", "Comprendre l'IA et la RSE : articles et ressources", "Articles et ressources choisis sur l'IA et la RSE : emploi des jeunes, formation, modèles de charte, dialogue social, droit et empreinte écologique.", f"""<div class="w page"><h1>Comprendre</h1><p class="texte">De quoi se faire un avis avant d'écrire une règle. Liens relus le 1er janvier 2027. Il en manque un ? <a href="mailto:{MAIL}?subject=Proposer%20une%20ressource">Proposez-le</a>.</p>
+<h2>L'essentiel en chiffres</h2><ul class=liens><li><a href="/ressources/ia-et-emploi/">L'IA et l'emploi : ce que disent les études</a><span>Aujourd'hui, d'ici trois à cinq ans, à dix ou vingt ans. Des chiffres, leurs limites et ce qu'une équipe peut faire.</span></li></ul>
 <h2>Nos articles</h2><p class="texte">Écrits par Pando Studio, qui lance cette démarche et vend aussi du conseil. Les sources sont en fin d'article.</p>{liens(R["articles"])}
 {"".join(f"<h2>{t['titre']}</h2>" + liens(t["liens"]) for t in R["themes"])}<p class="texte suite">En dehors de nos articles, ces sites sont indépendants de nous.</p></div>""")
-page("/mentions-legales/", "Mentions légales : IA-RSE", "Éditeur, hébergeur et données personnelles du site ia-rse.fr.", f'''<div class="w page"><h1>Mentions légales</h1><div class="texte">
+titre, suite = (RACINE / "ressources/ia-et-emploi.md").read_text().split("\n\n", 1)
+page("/ressources/ia-et-emploi/", "IA et emploi : ce que disent les études, avec les chiffres", "L'effet de l'IA sur l'emploi à court, moyen et long terme : les chiffres des études, leurs limites, et ce qu'une équipe peut faire dès maintenant.", f"""<div class="w page atelier etudes"><p class="num"><a href="/ressources/">Comprendre</a></p><h1>{titre[2:]}</h1>{document(suite)}
+<p class="actions suite"><a class="btn" href="/charte/">Lire la charte</a> <a class="btn clair" href="mailto:{MAIL}?subject=Une%20%C3%A9tude%20sur%20l%27emploi">Signaler une étude ou une erreur</a></p></div>""")
+page("/mentions-legales/", f"Mentions légales : {NOM}", "Éditeur, hébergeur et données personnelles du site ia-rse.fr.", f'''<div class="w page"><h1>Mentions légales</h1><div class="texte">
 <h2>Éditeur</h2><p>Pando Studio, société par actions simplifiée au capital de 1 000 €, RCS de Nantes 853 321 040, TVA FR48853321040. Siège social : 40 rue La Tour d'Auvergne, 44200 Nantes. Contact : <a href="mailto:{MAIL}">{MAIL}</a>.</p>
 <h2>Directeur de la publication</h2><p>Yacine Arhaliass, président de Pando Studio.</p>
 <h2>Hébergement</h2><p>OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. Téléphone : 1007.</p>
