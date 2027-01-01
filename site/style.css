@@ -26,3 +26,4 @@ button{font:inherit;cursor:pointer}button.btn{border:0;font-weight:600}.btn.clai
 .page h2.sujet{font-size:1.6rem;margin:3.5rem 0 0}.regle{border-top:1px solid var(--l);padding:1.75rem 0;margin-top:1.25rem;max-width:46rem;scroll-margin-top:1rem}.regle h3{font-size:1.3rem;margin-bottom:.2rem}.demande{color:var(--g)}
 blockquote{background:var(--p);border-radius:.35rem;padding:1.1rem 1.25rem;margin:1rem 0 .75rem;font-size:1.1rem;color:var(--v)}.copier{background:none;border:1px solid var(--l);border-radius:.35rem;padding:.4rem .9rem;color:var(--a);font-weight:600}.copier:hover{background:var(--p)}
 details{margin-top:.9rem}summary{cursor:pointer;color:var(--a);padding:.35rem 0}details h4{margin:1.1rem 0 .2rem;color:var(--v)}details p+p{margin-top:.6rem}.suite{margin-top:2.5rem}
+nav a{white-space:nowrap}@media(max-width:480px){nav{gap:1.1rem}}
