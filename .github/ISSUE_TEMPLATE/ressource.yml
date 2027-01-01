@@ -1,0 +1,15 @@
+name: Proposer une ressource
+description: Un lien utile pour écrire ou discuter une règle
+title: "Ressource : "
+body:
+  - type: markdown
+    attributes:
+      value: "**Ce ticket est public.** Pas de situation personnelle, pas de nom d'entreprise ni de collègue."
+  - type: input
+    id: lien
+    attributes: {label: "Le lien"}
+    validations: {required: true}
+  - type: textarea
+    id: apport
+    attributes: {label: "Ce qu'il apporte, en une phrase", description: "Dites aussi si vous avez un lien avec ce site, ou s'il vend quelque chose."}
+    validations: {required: true}

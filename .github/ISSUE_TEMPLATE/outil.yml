@@ -1,0 +1,15 @@
+name: Un retour sur un outil IA
+description: Raconter ce qu'un outil a raté, ou en proposer un
+title: "Outil : "
+body:
+  - type: markdown
+    attributes:
+      value: "**Ce ticket est public.** Pas de situation personnelle, pas de nom d'entreprise ni de collègue."
+  - type: input
+    id: outil
+    attributes: {label: "Quel outil, et avec quel assistant IA ?"}
+    validations: {required: true}
+  - type: textarea
+    id: retour
+    attributes: {label: "Ce qui a raté ou manqué", description: "Ne collez pas votre charte."}
+    validations: {required: true}

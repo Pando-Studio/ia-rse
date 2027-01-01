@@ -1,0 +1,18 @@
+name: Une remarque sur une règle
+description: Dire ce qui ne marcherait pas, ou proposer une nouvelle règle
+title: "Règle : "
+body:
+  - type: markdown
+    attributes:
+      value: "**Ce ticket est public.** Pas de situation personnelle, pas de nom d'entreprise ni de collègue."
+  - type: input
+    id: regle
+    attributes: {label: "Quelle règle ?", placeholder: "r-0001, ou une nouvelle règle"}
+    validations: {required: true}
+  - type: textarea
+    id: remarque
+    attributes: {label: "Qu'est-ce qui ne marcherait pas, ou que faudrait-il écrire ?"}
+    validations: {required: true}
+  - type: input
+    id: point_de_vue
+    attributes: {label: "Votre point de vue (facultatif)", placeholder: "tuteur, élue, direction, RSE, alternante..."}

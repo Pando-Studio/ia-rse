@@ -1,0 +1,85 @@
+{
+  "relu_le": "2027-01-01",
+  "themes": [
+    {
+      "titre": "Écrire sa charte",
+      "liens": [
+        {
+          "nom": "Modèle de charte IA du canton de Genève",
+          "url": "https://www.ge.ch/document/modele-charte-intelligence-artificielle-destination-entreprises",
+          "apport": "Un modèle gratuit pour les entreprises. À adapter au droit français."
+        },
+        {
+          "nom": "Charte IA responsable, Institut du Numérique Responsable",
+          "url": "https://charter.isit-europe.org/signer-charte-ia/",
+          "apport": "Un engagement public que les organisations peuvent signer."
+        },
+        {
+          "nom": "Modèle de charte ou d'accord, CSE Guide",
+          "url": "https://www.cse-guide.fr/charte-accord-ia/",
+          "apport": "Des articles types commentés. Ce site vend aussi des formations."
+        }
+      ]
+    },
+    {
+      "titre": "Discuter de l'IA dans l'entreprise",
+      "liens": [
+        {
+          "nom": "Dial-IA",
+          "url": "https://dial-ia.fr/",
+          "apport": "Une méthode de dialogue social sur l'IA, pilotée par l'Ires et cofinancée par l'Anact."
+        },
+        {
+          "nom": "Café IA",
+          "url": "https://cafeia.org/",
+          "apport": "Des discussions gratuites et ouvertes à tous, avec un format pour le travail."
+        },
+        {
+          "nom": "Impact AI",
+          "url": "https://www.impact-ai.fr/",
+          "apport": "Un collectif d'organisations, qui a lancé les Cafés de l'IA responsable en entreprise."
+        },
+        {
+          "nom": "Dividende IA",
+          "url": "https://www.dividende-ia.com/",
+          "apport": "Un observatoire citoyen des effets de l'IA sur le travail. Questionnaire anonyme de cinq minutes."
+        }
+      ]
+    },
+    {
+      "titre": "Connaître les règles",
+      "liens": [
+        {
+          "nom": "Code du travail, article L. 2312-8",
+          "url": "https://code.travail.gouv.fr/code-du-travail/l2312-8",
+          "apport": "Ce sur quoi le CSE doit être consulté, dont l'introduction de nouvelles technologies."
+        },
+        {
+          "nom": "Code du travail numérique",
+          "url": "https://code.travail.gouv.fr/",
+          "apport": "Le site public pour chercher une règle du droit du travail."
+        },
+        {
+          "nom": "IA générative dans les TPE et PME, Cnil",
+          "url": "https://cnil.fr/fr/utiliser-lia-generative-dans-les-tpe-et-pme",
+          "apport": "Quatre fiches pratiques de France Num, faites avec la CPME et la Cnil."
+        }
+      ]
+    },
+    {
+      "titre": "Mesurer l'empreinte écologique",
+      "liens": [
+        {
+          "nom": "compar:IA",
+          "url": "https://comparia.beta.gouv.fr/",
+          "apport": "Un service public pour comparer des modèles d'IA, avec une estimation de leur énergie."
+        },
+        {
+          "nom": "EcoLogits",
+          "url": "https://ecologits.ai/",
+          "apport": "Un outil libre qui estime l'empreinte des modèles d'IA quand on les utilise. Pour les équipes techniques."
+        }
+      ]
+    }
+  ]
+}
