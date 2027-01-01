@@ -1,6 +1,6 @@
 # IA-RSE
 
-**Bien maîtrisée, l'IA nous fait progresser. Mal maîtrisée, elle peut être nocive. Écrivons les règles ensemble.**
+**Bien maîtrisée, l'IA nous fait progresser. Mal maîtrisée, elle peut nuire. Écrivons les règles ensemble.**
 
 Pour l'emploi des jeunes, les savoir-faire et l'environnement, beaucoup dépend de nos choix. IA-RSE aide les équipes à décider ce qu'elles confient à l'IA, et ce qu'elles gardent.
 

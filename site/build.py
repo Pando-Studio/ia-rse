@@ -44,8 +44,8 @@ COPIE = '<script>document.querySelectorAll("[data-copie]").forEach(b=>b.onclick=
 # --- Accueil : reconnaître, expliquer, montrer le choix, dire la vision, répondre, rassurer (voir LANGAGE.md)
 SOUCI = {"Apprendre le métier": "Y aura-t-il une place pour les débutants ?", "Décider ensemble": "Qui décide, et qui vérifie ?", "Limiter l'empreinte": "Est-ce que cela vaut l'énergie dépensée ?", "Tenir la charte": "Et dans un an ?"}
 sommaire = "".join(f'<div><p class="souci">{SOUCI[s]}</p><h3>{s}</h3><ol start="{[r["n"] for r in REGLES if r["sujet"] == s][0]}">' + "".join(f'<li><a href="/charte/#{r["id"]}">{r["titre"]}</a></li>' for r in REGLES if r["sujet"] == s) + "</ol></div>" for s in SUJETS)
-page("/", "IA-RSE : écrire ensemble les règles de l'IA au travail", "Bien maîtrisée, l'IA nous fait progresser. Mal maîtrisée, elle peut être nocive. Une charte libre pour en décider ensemble, au travail.", f"""
-<div class="w hero"><h1><span>Bien maîtrisée, l'IA nous fait progresser.</span> <span>Mal maîtrisée, elle peut être nocive.</span> <span>Écrivons les règles ensemble.</span></h1>
+page("/", "IA-RSE : écrire ensemble les règles de l'IA au travail", "Bien maîtrisée, l'IA nous fait progresser. Mal maîtrisée, elle peut nuire. Une charte libre pour en décider ensemble, au travail.", f"""
+<div class="w hero"><h1><span>Bien maîtrisée, l'IA nous fait progresser.</span> <span>Mal maîtrisée, elle peut nuire.</span> <span>Écrivons les règles ensemble.</span></h1>
 <p>Pour l'emploi des jeunes, les savoir-faire et l'environnement, beaucoup dépend de nos choix. IA-RSE aide les équipes à décider ce qu'elles confient à l'IA, et ce qu'elles gardent.</p>
 <p class="actions"><a class="btn" href="/charte/">Lire la charte</a> <a class="btn clair" href="/outils/#composer">Préparer la nôtre</a></p>
 <p class="garanties">Gratuit, sans compte, sans relance commerciale.</p></div>
