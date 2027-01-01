@@ -19,10 +19,10 @@ def page(chemin, titre, desc, corps, indexer=True):
 '''
     p = DIST / chemin.strip("/") / "index.html"; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(h)
 if DIST.exists(): shutil.rmtree(DIST)
-DIST.mkdir(); shutil.copy(ICI / "style.css", DIST)
+DIST.mkdir(); shutil.copy(ICI / "style.css", DIST); shutil.copy(ICI / "composer.js", DIST)
 (DIST / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#123c2e"/><path d="M9 9v14M14 23l4.500-14L23 23M15.700 18.500h5.600" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n" if PROD else "User-agent: *\nDisallow: /\n")
-if PROD: (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{URL}/</loc></url><url><loc>{URL}/charte/</loc></url><url><loc>{URL}/outils/</loc></url><url><loc>{URL}/ressources/</loc></url></urlset>\n')
+if PROD: (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{URL}/</loc></url><url><loc>{URL}/charte/</loc></url><url><loc>{URL}/outils/</loc></url><url><loc>{URL}/atelier/</loc></url><url><loc>{URL}/ressources/</loc></url></urlset>\n')
 # --- Lecture des textes du dépôt
 def ligne(t):  # gras et liens, rien de plus
     t = html.escape(t, False)
@@ -47,7 +47,7 @@ sommaire = "".join(f'<div><p class="souci">{SOUCI[s]}</p><h3>{s}</h3><ol start="
 page("/", "IA-RSE : écrire ensemble les règles de l'IA au travail", "Bien maîtrisée, l'IA nous fait progresser. Mal maîtrisée, elle peut être nocive. Une charte libre pour en décider ensemble, au travail.", f"""
 <div class="w hero"><h1><span>Bien maîtrisée, l'IA nous fait progresser.</span> <span>Mal maîtrisée, elle peut être nocive.</span> <span>Écrivons les règles ensemble.</span></h1>
 <p>Pour l'emploi des jeunes, les savoir-faire et l'environnement, beaucoup dépend de nos choix. IA-RSE aide les équipes à décider ce qu'elles confient à l'IA, et ce qu'elles gardent.</p>
-<p class="actions"><a class="btn" href="/charte/">Lire la charte</a> <a class="btn clair" href="#rejoindre">Rejoindre le groupe</a></p>
+<p class="actions"><a class="btn" href="/charte/">Lire la charte</a> <a class="btn clair" href="/outils/#composer">Préparer la nôtre</a></p>
 <p class="garanties">Gratuit, sans compte, sans relance commerciale.</p></div>
 <section class="fond" id="pourquoi"><div class="w"><h2>Curieux et inquiet à la fois ? C'est normal.</h2><p class="texte">Au travail comme chez les jeunes, l'espoir et la crainte sont tous les deux très partagés. Ils méritent mieux qu'un débat pour ou contre.</p>
 <div class="faces"><div><h3>Les salariés de bureau, face à l'IA dans leur métier</h3><p><b>42 %</b> ressentent de la curiosité</p><p><b>35 %</b> ressentent de l'inquiétude</p></div>
@@ -60,13 +60,14 @@ page("/", "IA-RSE : écrire ensemble les règles de l'IA au travail", "Bien maî
 <section class="fond" id="histoire"><div class="w"><h2>Ce que change une discussion</h2><p class="texte">Léa commence dans un cabinet comptable. L'IA saisit désormais les factures, une tâche confiée avant aux débutants.</p><div class="recits">
 <div><h3>Si on n'en parle pas</h3><p>On demande à Léa de contrôler. Elle ne sait pas bien quoi chercher, et son tuteur manque de temps.</p><p>Deux ans plus tard, elle doute encore de ses contrôles.</p></div>
 <div class="oui"><h3>Si l'équipe en décide</h3><p>Ils écrivent ce que cette tâche apprenait. Chaque semaine, Léa traite quelques factures seule, puis cherche avec son tuteur les erreurs glissées dans d'autres.</p><p>Deux ans plus tard, elle sait quand l'IA se trompe. Elle l'explique à la personne qui arrive.</p></div></div>
+<p class="texte">Dans cette histoire, l'équipe s'est servie de trois règles : <a href="/charte/#r-0001">remplacer ce que la tâche apprenait</a>, <a href="/charte/#r-0002">protéger le temps du tuteur</a> et <a href="/charte/#r-0003">apprendre sans l'IA, puis avec</a>.</p>
 <p class="note">Une histoire imaginée, pour montrer le choix. Une règle ne garantit pas la deuxième fin : elle aide à se poser la question à temps.</p></div></section>
 <section class="vision"><div class="w"><p>Nous voulons un travail où l'IA aide chacun à progresser, où les débutants ont leur place, et où l'on choisit ce qui vaut l'énergie dépensée.</p><p class="suite-vision">C'est le sens de RSE : la responsabilité sociale et environnementale. Autrement dit, l'effet de nos choix sur les personnes et sur la planète.</p></div></section>
 <section id="charte"><div class="w"><h2>Une charte libre, à adapter chez vous</h2><p class="texte">Dix règles courtes, à garder, changer ou refuser. Trois suffisent pour commencer. Chacune dit comment la vérifier, et ce qu'elle ne règle pas.</p><div class="quatre sommaire">{sommaire}</div>
 <p class="etat"><b>Version de travail.</b> Des personnes extérieures doivent encore relire ces règles : c'est le rôle du premier groupe.</p></div></section>
 <section class="fond" id="etapes"><div class="w"><h2>Comment s'en servir</h2><div class="quatre">
-<div><h3>1. Adapter</h3><p>Vous choisissez quelques règles et préparez une première version, avec l'aide d'une IA ou sans.</p><p class="etat"><a href="/outils/#adapter-la-charte">Adapter la charte</a></p></div>
-<div><h3>2. Discuter</h3><p>Vous réunissez des métiers différents, débutants compris. Chacun dit ce qu'il garde, change ou refuse.</p><p class="etat"><a href="/outils/#preparer-une-discussion">Préparer une discussion</a> · <a href="{DEPOT}/blob/main/ateliers/ecrire-sa-charte.md">Déroulé de l'atelier</a></p></div>
+<div><h3>1. Adapter</h3><p>Vous choisissez quelques règles et remplissez les blancs. Trois règles suffisent pour commencer, sans compte et sans IA.</p><p class="etat"><a href="/outils/#composer">Préparer une première version</a></p></div>
+<div><h3>2. Discuter</h3><p>Vous réunissez des métiers différents, débutants compris. Chacun dit ce qu'il garde, change ou refuse.</p><p class="etat"><a href="/outils/#preparer-une-discussion">Préparer une discussion</a> · <a href="/atelier/">Déroulé de la réunion</a></p></div>
 <div><h3>3. Tenir</h3><p>Une fois par an, vous regardez ce qui est appliqué et ce qui doit changer.</p><p class="etat"><a href="/outils/#relire-ma-charte">Relire ma charte</a></p></div>
 <div><h3>4. Partager</h3><p>Ce que vous avez appris peut améliorer la charte commune, sans nommer votre entreprise.</p><p class="etat"><a href="{DEPOT}/blob/main/CONTRIBUTING.md">Proposer un changement</a></p></div></div></div></section>
 <section id="publics"><div class="w"><h2>Chacun y a sa place</h2><dl class="publics">
@@ -88,9 +89,10 @@ def regle(r):
 <blockquote id="t-{r['id']}">{html.escape(r['regle'], False)}</blockquote><p><button class="copier" type="button" data-copie="t-{r['id']}" aria-label="Copier la règle {r['n']}">Copier la règle</button></p>
 <details><summary>Pourquoi, comment vérifier, ses limites</summary><h4>Pourquoi</h4>{texte(r['Pourquoi'])}<h4>Comment vérifier</h4>{texte(r['Comment vérifier'])}<h4>Ce que la règle ne fait pas</h4>{texte(r['Ce que la règle ne fait pas'])}<h4>Pour aller plus loin</h4>{texte(r['Pour aller plus loin'])}<p><a href="{DEPOT}/blob/main/regles/{r['fichier']}">Proposer un changement</a></p></details></article>"""
 page("/charte/", "Charte IA et RSE : dix règles à adapter", "Dix règles libres pour une charte IA : tâches des débutants, temps du tuteur, avis des salariés, données, relecture humaine, empreinte écologique.", f"""<div class="w page"><h1>La charte</h1><div class="texte"><p>Dix règles à copier, à changer ou à refuser. Les [crochets] indiquent ce que votre équipe doit décider. Une petite équipe peut commencer par trois règles.</p>
-<p><b>Version de travail 0.1,</b> pas encore relue par des personnes extérieures. Ce n'est pas un conseil juridique. Une charte ne remplace ni la consultation du CSE, ni un accord négocié. Selon son contenu, elle peut devoir suivre les règles du règlement intérieur : voyez un juriste.</p>
-<p class="actions"><button class="btn" type="button" data-copie="charte-entiere">Copier les dix règles</button> <a class="btn clair" href="/outils/#adapter-la-charte">L'adapter avec une IA</a></p></div><pre id="charte-entiere" hidden>{html.escape(CHARTE)}</pre>
+<p><b>Version de travail 0.1.</b> Des personnes extérieures doivent encore la relire. <a href="#adopter">À savoir avant de l'adopter</a>.</p>
+<p class="actions"><a class="btn" href="/outils/#composer">Préparer la nôtre</a> <button class="btn clair" type="button" data-copie="charte-entiere">Copier les dix règles</button></p></div><pre id="charte-entiere" hidden>{html.escape(CHARTE)}</pre>
 {"".join(f"<h2 class='sujet'>{s}</h2>" + "".join(regle(r) for r in REGLES if r["sujet"] == s) for s in SUJETS)}
+<h2 class="sujet" id="adopter">Avant de l'adopter</h2><div class="texte suite"><p>Une charte sert à se mettre d'accord. Elle ne remplace ni la consultation du CSE, ni un accord négocié.</p><p>Selon son contenu, elle peut devoir suivre les règles du règlement intérieur, surtout si elle prévoit des sanctions. Ce texte n'est pas un conseil juridique : voyez un juriste avant de la rendre obligatoire.</p></div>
 <p class="texte suite">Une règle manque, ou ne marcherait pas chez vous ? <a href="{DEPOT}/issues/new/choose">Dites-le ici</a> ou <a href="mailto:{MAIL}?subject=R%C3%A8gle%20IA-RSE">par e-mail</a>.</p></div>
 <script>function ouvrir(){{const r=document.getElementById(location.hash.slice(1));if(r&&r.matches(".regle"))r.querySelector("details").open=true}}ouvrir();addEventListener("hashchange",ouvrir)</script>{COPIE}""")
 
@@ -102,11 +104,37 @@ def outil(nom, etape):
     return f"""<section class="outil" id="{nom}"><p class="num">{etape}</p><h2>{champ("titre")}</h2><p class="texte">{champ("resume")}</p>
 <pre id="c-{nom}" tabindex="0" aria-label="Consigne : {champ("titre")}">{consigne}</pre><p><button class="btn" type="button" data-copie="c-{nom}">Copier la consigne</button></p>
 <p class="texte"><b>Ses limites.</b> {html.escape(t.split("## Ce que l'outil ne fait pas")[1].strip(), False)}</p></section>"""
-page("/outils/", "Outils IA : adapter, discuter et relire sa charte", "Trois consignes libres à coller dans votre assistant IA : adapter la charte, préparer une discussion, relire une charte existante.", f"""<div class="w page"><h1>Outils</h1><div class="texte"><p>Trois consignes à copier dans l'assistant IA que vous utilisez déjà, une par étape. Rien à installer, et rien n'est envoyé à IA-RSE.</p>
-<p><b>Avant de coller un texte,</b> retirez les noms de personnes, d'entreprise et de clients. Vérifiez aussi que votre employeur permet d'utiliser cet assistant.</p>
-<p>L'IA peut se tromper. Ces outils préparent une discussion. Ils ne remplacent ni un juriste, ni la consultation du CSE, ni l'avis des personnes concernées.</p></div>
-{outil("adapter-la-charte", "Étape 1")}{outil("preparer-une-discussion", "Étape 2")}{outil("relire-ma-charte", "Étape 3, ou si vous avez déjà une charte")}
-<p class="texte suite">Ces outils sont à l'essai. <a href="{DEPOT}/issues/new/choose">Dites-nous ce qui a raté</a>, ou <a href="mailto:{MAIL}?subject=Outil%20IA-RSE">écrivez-nous</a>, sans joindre votre charte.</p></div>{COPIE}""")
+DEPART = {"r-0001", "r-0004", "r-0008"}  # une règle par sujet, cochées au départ
+def blancs(r):  # les [crochets] deviennent des champs ; un même crochet répété se remplit une seule fois
+    champ = lambda m: f'<input class="blanc" data-cle="{r["id"]}-{html.escape(m[1])}" placeholder="{html.escape(m[1])}" aria-label="À décider : {html.escape(m[1])}" size="{max(6, len(m[1]))}" autocomplete="off">'
+    return re.sub(r"\[([^\]]+)\]", champ, html.escape(r["regle"], False))
+def choix(r):
+    return f"""<div class="choix" data-titre="{html.escape(r["titre"])}"><input type="checkbox" id="c-{r["id"]}"{" checked" if r["id"] in DEPART else ""} autocomplete="off"><label for="c-{r["id"]}">{r["titre"]}</label><p class="phrase">{blancs(r)}</p></div>"""
+page("/outils/", "Outils : préparer, discuter et relire sa charte IA", "Préparer une première charte IA sans compte et sans IA, organiser la réunion, puis se faire aider par son assistant IA si on le souhaite.", f"""<div class="w page"><h1>Outils</h1><div class="texte"><p>De quoi passer d'une discussion à une règle écrite. Le premier outil marche sans IA. Les suivants s'utilisent dans l'assistant que vous avez déjà, si vous le souhaitez.</p>
+<ul class="plan"><li><a href="#composer">Préparer une première version</a>, sans IA</li><li><a href="/atelier/">Organiser la réunion</a>, avec un déroulé de 2 h 30</li><li><a href="#avec-une-ia">Se faire aider par une IA</a>, avec trois textes à copier</li></ul></div>
+<section class="outil" id="composer"><h2>Préparer une première version</h2><p class="texte">Cochez les règles qui vous parlent et remplissez les blancs. Nous en avons coché trois pour commencer : une sur le métier, une sur la décision, une sur l'empreinte. Rien n'est envoyé ni enregistré : copiez ou imprimez votre texte avant de fermer la page.</p>
+<noscript><p class="texte"><b>Cet outil a besoin de JavaScript.</b> Sans lui, copiez les règles depuis <a href="/charte/">la charte</a>.</p></noscript>
+{"".join(f'<fieldset><legend>{s}</legend>' + "".join(choix(r) for r in REGLES if r["sujet"] == s) + "</fieldset>" for s in SUJETS)}
+<h3 class="resultat">Votre projet de charte</h3><p class="note" id="reste" aria-live="polite"></p><pre id="projet" tabindex="0" aria-label="Votre projet de charte"></pre>
+<p class="actions"><button class="btn" type="button" data-copie="projet" data-sortie>Copier le texte</button> <button class="btn clair" type="button" id="imprimer" data-sortie>Imprimer</button></p>
+<p class="texte">C'est un point de départ. La suite se joue dans la discussion : <a href="/atelier/">organiser la réunion</a>.</p></section>
+<section class="outil" id="avec-une-ia"><h2>Se faire aider par une IA</h2><div class="texte"><p>Trois textes à copier dans votre assistant. Il vous posera des questions ou relira votre charte. Il peut se tromper : gardez ce qui vous sert, et décidez entre vous.</p>
+<p><b>Avant de coller un texte,</b> retirez les noms de personnes, d'entreprise et de clients. Vérifiez aussi que votre employeur permet d'utiliser cet assistant.</p></div></section>
+{outil("adapter-la-charte", "Pour commencer")}{outil("preparer-une-discussion", "Avant la réunion")}{outil("relire-ma-charte", "Si vous avez déjà une charte")}
+<p class="texte suite">Ces outils sont à l'essai. <a href="{DEPOT}/issues/new/choose">Dites-nous ce qui vous a aidé ou gêné</a>, ou <a href="mailto:{MAIL}?subject=Outil%20IA-RSE">écrivez-nous</a>, sans joindre votre charte.</p></div><script src="/composer.js"></script>{COPIE}""")
+
+# --- La réunion
+def document(t):  # titres, listes, paragraphes et tableaux ; les liens vers une règle mènent à la charte
+    t = re.sub(r"\]\(\.\./regles/(r-\d+)[^)]*\)", rf"]({URL}/charte/#\1)", t); s = ""
+    for b in t.strip().split("\n\n"):
+        if b.startswith("## "): s += f"<h2>{ligne(b[3:])}</h2>"
+        elif b.startswith("|"):
+            l = [[ligne(c.strip()) for c in x.strip("|").split("|")] for x in b.splitlines()]; s += '<div class="tableau"><table><thead><tr>' + "".join(f'<th scope="col">{c}</th>' for c in l[0]) + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in x) + "</tr>" for x in l[2:]) + "</tbody></table></div>"
+        else: s += f'<div class="texte">{texte(b)}</div>'
+    return s.replace(f'href="{URL}/', 'href="/')
+titre, suite = (RACINE / "ateliers/ecrire-sa-charte.md").read_text().split("\n\n", 1)
+page("/atelier/", "Écrire sa charte IA à plusieurs : déroulé de la réunion", "Le déroulé d'une réunion de 2 h 30 pour écrire une charte IA avec des salariés de métiers différents : avant, pendant, après.", f"""<div class="w page atelier"><h1>{titre[2:]}</h1>{document(suite)}
+<p class="actions suite"><a class="btn" href="/outils/#composer">Préparer une première version</a></p></div>""")
 
 # --- Comprendre
 R = json.loads((RACINE / "ressources/ressources.json").read_text())

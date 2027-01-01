@@ -1,49 +1,45 @@
-# L'atelier : écrire sa charte IA à plusieurs
+# Écrire sa charte à plusieurs
 
-**État : brouillon.** Jamais testé sous cette forme. Les durées sont à vérifier.
+Une réunion de 2 h 30, de 8 à 12 personnes, pour passer d'une discussion à un projet de charte. Des métiers différents, un encadrant, un débutant ou un alternant, et un élu du personnel s'il y en a un.
 
-**2 h 30, 8 à 12 personnes.** Des métiers différents, un encadrant, un débutant ou un alternant, un élu du personnel s'il y en a un.
-
-**À la fin :** un projet de charte. Pas une charte adoptée.
+**À l'essai.** Ce déroulé n'a pas encore été testé sous cette forme : les durées sont à ajuster chez vous.
 
 ## Avant
-- La direction choisit ce qui est ouvert à la discussion, et le dit.
-- Les participants reçoivent une lettre : but, déroulé, ce qui sera gardé, ce qui sera détruit.
-- On choisit six règles au plus : deux sur la gouvernance, deux sur la jeunesse et l'emploi, deux sur l'écologie.
-- On décide si un texte pourra être partagé ici. Si oui, l'entreprise donne son accord écrit.
+
+- La direction dit ce qui est ouvert à la discussion, et ce qui ne l'est pas.
+- Chaque participant reçoit un mot simple : le but, le déroulé, ce qui sera gardé et ce qui sera détruit.
+- On choisit six règles au plus, deux par sujet. La liste plus bas peut servir de départ.
 
 ## Pendant
 
 | Temps | Ce qu'on fait | Support |
 |---|---|---|
 | 10 min | La direction ouvre, donne le cadre, puis sort. Consigne : pas de noms | Oral |
-| 25 min | Chacun écrit une gêne et un usage utile. L'animateur mélange et lit | Papier, détruit ensuite |
-| 20 min | On relie les gênes aux règles. On repère celles qui n'en ont pas | Papier, au mur |
-| 50 min | Trois groupes, deux règles chacun : garder, adapter ou refuser, et dire pourquoi | Document partagé |
+| 25 min | Chacun écrit un usage utile et une gêne. L'animateur mélange et lit | Papier, détruit ensuite |
+| 20 min | On relie les gênes aux règles, et on repère celles qui n'en ont pas | Papier, au mur |
+| 50 min | Trois groupes, deux règles chacun : garder, changer ou refuser, et dire pourquoi | Document partagé |
 | 15 min | Pause, mise au propre | |
-| 10 min | Vote secret sur chaque règle : compris, applicable, acceptable | Papier |
-| 20 min | La direction revient : oui, non, ou une réponse à une date précise. On nomme qui porte la suite | Oral |
+| 10 min | Vote secret sur chaque règle : comprise, applicable, acceptable | Papier |
+| 20 min | La direction revient et répond : oui, non, ou une réponse à une date précise. On nomme qui porte la suite | Oral |
 
-## Les six règles de départ
+## Six règles pour commencer
 
-| Sujet | Règle |
-|---|---|
-| Gouvernance | La liste des outils d'IA utilisés ici est à jour, et chacun peut la lire. |
-| Gouvernance | Une personne nommée relit le travail fait avec l'IA avant qu'il serve. |
-| Jeunesse et emploi | Quand une tâche de débutant passe à l'IA, nous écrivons comment elle s'apprendra désormais. |
-| Jeunesse et emploi | Le tuteur a des heures réservées, inscrites au planning. |
-| Écologie | Nous n'utilisons pas l'IA quand un outil simple suffit. |
-| Écologie | L'IA n'est pas une raison suffisante pour remplacer un poste qui marche. |
+- **Apprendre le métier :** [Remplacer ce que la tâche apprenait](../regles/r-0001-tache-de-debutant.md) et [Protéger le temps du tuteur](../regles/r-0002-temps-du-tuteur.md)
+- **Décider ensemble :** [Dire quels outils on utilise](../regles/r-0005-liste-des-outils.md) et [Garder une personne responsable](../regles/r-0007-relecture-humaine.md)
+- **Limiter l'empreinte :** [Utiliser l'IA quand elle sert](../regles/r-0008-besoin-d-abord.md) et [Garder le matériel](../regles/r-0009-garder-le-materiel.md)
 
 ## Après
-- **L'entreprise garde :** le projet de charte, les désaccords, les réponses de la direction, une date de relecture.
-- **IA-RSE garde**, avec accord écrit : la règle réécrite, et une ligne sur la raison de l'adaptation.
-- **On détruit :** les papiers des participants.
-- **Six mois plus tard :** chaque règle est-elle tenue, modifiée ou abandonnée ?
 
-## À ne pas faire
-- Demander aux salariés de critiquer leur employeur devant l'animateur.
-- Promettre une conformité à la loi. Selon son contenu, une charte peut suivre les règles du règlement intérieur : à voir avec un juriste.
-- Se servir de ce qui a été dit pour vendre quelque chose.
+- **Vous gardez** le projet de charte, les désaccords, les réponses de la direction et une date de relecture.
+- **Vous détruisez** les papiers des participants.
+- **Six mois plus tard,** vous regardez si chaque règle est tenue, changée ou abandonnée.
 
-**Le test est réussi si** au moins une règle change, et si trois participants peuvent la redire avec leurs mots une semaine après.
+Vous voulez partager une règle réécrite ? Il faut l'accord écrit de l'entreprise, et aucun nom.
+
+## Pour que chacun parle librement
+
+- Personne n'a à critiquer son employeur devant les autres.
+- On ne promet pas que la charte suffit en droit. Selon son contenu, elle peut devoir suivre les règles du règlement intérieur : voyez un juriste.
+- Ce qui a été dit ne sert pas à vendre quelque chose.
+
+**C'est réussi si** au moins une règle a changé, et si trois participants peuvent la redire avec leurs mots une semaine après.

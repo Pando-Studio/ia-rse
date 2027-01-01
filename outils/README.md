@@ -1,6 +1,8 @@
 # Les outils
 
-Des consignes à coller dans l'assistant IA que vous utilisez déjà. Rien à installer, et rien n'est envoyé à IA-RSE.
+**Sans IA :** [préparer une première version](https://ia-rse.fr/outils/#composer) sur le site. On coche ses règles, on remplit les blancs, on copie ou on imprime. Rien n'est envoyé ni enregistré. Code : [`site/composer.js`](../site/composer.js). Puis [le déroulé de la réunion](../ateliers/ecrire-sa-charte.md).
+
+**Avec une IA :** des textes à coller dans l'assistant IA que vous utilisez déjà. Rien à installer, et rien n'est envoyé à IA-RSE.
 
 | Outil | Pour quoi faire | État |
 |---|---|---|
@@ -14,4 +16,4 @@ Premiers essais le 1er janvier 2027, sur des cas inventés et avec un seul modè
 
 **L'IA peut se tromper.** Ces outils préparent une discussion. Ils ne remplacent ni un juriste, ni la consultation du CSE, ni l'avis des personnes concernées.
 
-Vous avez essayé ? [Dites-nous ce qui a raté](../../../issues/new/choose).
+Vous avez essayé ? [Dites-nous ce qui vous a aidé ou gêné](../../../issues/new/choose).

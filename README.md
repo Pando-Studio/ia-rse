@@ -13,7 +13,7 @@ La démarche commence. Tout ce qui est ici peut être discuté, corrigé ou refu
 | Dossier | Contenu | État |
 |---|---|---|
 | [`regles/`](regles/) | La charte : dix règles à copier et à adapter | Proposition, à relire |
-| [`outils/`](outils/) | Des consignes à coller dans votre assistant IA | À l'essai |
+| [`outils/`](outils/) | Préparer une première version sans IA, ou se faire aider par son assistant | À l'essai |
 | [`ateliers/`](ateliers/) | Le déroulé pour écrire sa charte à plusieurs | Brouillon, jamais testé |
 | [`ressources/`](ressources/) | Les liens affichés sur le site | Ouvert |
 | [`site/`](site/) | Le code du site ia-rse.fr | En ligne |
