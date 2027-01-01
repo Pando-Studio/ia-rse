@@ -81,5 +81,37 @@
         }
       ]
     }
+  ],
+  "articles": [
+    {
+      "nom": "IA et emploi des jeunes : quoi faire en entreprise dès 2027",
+      "url": "https://pando-studio.com/blog/ia-emploi-jeunes-mesures-court-terme/",
+      "apport": "Ce que disent les chiffres, comment garder des postes de débutant, quelles aides existent."
+    },
+    {
+      "nom": "IA et formation des adultes : ce que montrent 18 essais",
+      "url": "https://pando-studio.com/blog/ia-formation-adultes/",
+      "apport": "Faire un exercice avec l'IA, et savoir le refaire sans elle : deux choses différentes."
+    },
+    {
+      "nom": "IA en PME industrielle : trois conditions pour garder les emplois",
+      "url": "https://pando-studio.com/blog/ia-pme-industrielles-goulot-competences/",
+      "apport": "Pourquoi le savoir-faire et la vérification deviennent le point difficile."
+    },
+    {
+      "nom": "Éducation et IA en France : constats 2026 et hypothèses",
+      "url": "https://pando-studio.com/blog/ia-education-emploi-prospective/court/",
+      "apport": "Une synthèse de trois pages sur les compétences et l'école, avec ses sources."
+    },
+    {
+      "nom": "Charte IA en entreprise : quatre niveaux de données",
+      "url": "https://pando-studio.com/ressources/modele-charte-ia-entreprise/",
+      "apport": "Comment dire clairement ce qui peut aller dans quel outil."
+    },
+    {
+      "nom": "Référent IA : rôle, missions, profil",
+      "url": "https://pando-studio.com/ressources/referent-ia-role-missions/",
+      "apport": "La personne qui fait vivre la charte au quotidien."
+    }
   ]
 }

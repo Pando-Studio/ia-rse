@@ -1,6 +1,6 @@
 # IA-RSE
 
-**Écrire ensemble les règles de l'IA au travail.** Une démarche collective et ouverte : des règles courtes à adapter, des outils à utiliser avec votre assistant IA et une sélection de ressources.
+**Écrire ensemble les règles de l'IA au travail.** Au centre, une charte de dix règles courtes sur le métier, la décision et l'écologie. Autour, des outils pour l'adapter, un atelier pour la discuter et des ressources pour comprendre.
 
 Site : [ia-rse.fr](https://ia-rse.fr)
 
@@ -8,7 +8,7 @@ La démarche commence. Tout ce qui est ici peut être discuté, corrigé ou refu
 
 | Dossier | Contenu | État |
 |---|---|---|
-| [`regles/`](regles/) | Des règles courtes à copier dans une charte IA | Une proposition, à relire |
+| [`regles/`](regles/) | La charte : dix règles à copier et à adapter | Proposition, à relire |
 | [`outils/`](outils/) | Des consignes à coller dans votre assistant IA | À l'essai |
 | [`ateliers/`](ateliers/) | Le déroulé pour écrire sa charte à plusieurs | Brouillon, jamais testé |
 | [`ressources/`](ressources/) | Les liens affichés sur le site | Ouvert |

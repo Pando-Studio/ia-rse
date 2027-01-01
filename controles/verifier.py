@@ -16,9 +16,11 @@ for f in sorted((R / "regles").glob("r-*.md")):
     regle = re.search(r"## La règle\n\n> (.+)", t)
     if not regle: err.append(f"{f.name} : bloc « La règle » absent")
     elif len(regle[1].split()) > 60: err.append(f"{f.name} : règle de {len(regle[1].split())} mots, 60 au plus")
-    if "## Ce que la règle ne fait pas" not in t: err.append(f"{f.name} : dire ce que la règle ne fait pas")
+    for bloc in ("Pourquoi", "Comment vérifier", "Ce que la règle ne fait pas", "Pour aller plus loin"):
+        if f"## {bloc}\n" not in t: err.append(f"{f.name} : bloc « {bloc} » absent")
 urls = set()
-for th in json.loads((R / "ressources/ressources.json").read_text())["themes"]:
+D = json.loads((R / "ressources/ressources.json").read_text())
+for th in [{"liens": D["articles"]}] + D["themes"]:
     for l in th["liens"]:
         if not l["url"].startswith("https://") or not l["nom"] or not l["apport"]: err.append(f"ressource incomplète : {l}")
         if l["url"] in urls: err.append(f"ressource en double : {l['url']}")
@@ -35,4 +37,4 @@ for f in R.rglob("*"):
     if f.suffix == ".md":
         for l in re.findall(r"\]\(([^)#]+)", t):
             if not re.match(r"https?:|mailto:|(\.\./)+issues", l) and not (f.parent / l).exists(): err.append(f"{rel} : lien cassé {l}")
-print("\n".join(err) or f"Tout est bon : {len(ids)} règle, {len(urls)} ressources."); sys.exit(bool(err))
+print("\n".join(err) or f"Tout est bon : {len(ids)} règles, {len(urls)} ressources."); sys.exit(bool(err))

@@ -4,10 +4,11 @@ Des consignes à coller dans l'assistant IA que vous utilisez déjà. Rien à in
 
 | Outil | Pour quoi faire | État |
 |---|---|---|
+| [Adapter la charte](adapter-la-charte.md) | Partir des dix règles pour préparer une première version | À l'essai |
 | [Relire ma charte](relire-ma-charte.md) | Trouver ce qui manque ou reste flou dans une charte IA | À l'essai |
 | [Préparer une discussion](preparer-une-discussion.md) | Préparer une heure d'échange sur une règle, avec plusieurs points de vue | À l'essai |
 
-Premier essai le 1er janvier 2027 : une charte inventée et une règle, avec Mistral Large. Les consignes ont été suivies, y compris quand rien n'était collé. C'est peu : vos essais comptent.
+Premiers essais le 1er janvier 2027, sur des cas inventés et avec un seul modèle, Mistral Large. Les trois consignes ont été suivies pour l'essentiel. C'est peu : vos essais comptent.
 
 **Avant de coller un texte :** retirez les noms de personnes, d'entreprise et de clients, et vérifiez que votre employeur permet d'utiliser cet assistant.
 
